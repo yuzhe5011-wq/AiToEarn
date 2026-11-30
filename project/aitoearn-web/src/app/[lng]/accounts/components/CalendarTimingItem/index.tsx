@@ -157,7 +157,7 @@ const CalendarTimingItem = memo(
           )}
         >
           {/* 顶部：日期和添加按钮 */}
-          <div className="relative z-10 mb-2.5 flex items-start justify-between gap-1 group/top">
+          <div className="relative z-10 mb-2.5 flex items-start justify-between gap-1 group/top md:static">
             <div className="flex min-w-0 flex-1 flex-col gap-1.5">
               <CalendarFestivalSummary
                 festivals={festivals}
@@ -197,7 +197,7 @@ const CalendarTimingItem = memo(
               />
             </div>
 
-            {/* 添加按钮：移动端始终可见，桌面端 hover 显示 */}
+            {/* 添加按钮：移动端始终可见，桌面端居中并在 hover 时显示 */}
             {argDate >= nowDate && (
               <Button
                 data-testid="calendar-cell-add-btn"
@@ -205,6 +205,7 @@ const CalendarTimingItem = memo(
                 variant="ghost"
                 className={cn(
                   'h-5 w-5 md:h-6 md:w-6 p-0 cursor-pointer',
+                  'md:absolute md:left-1/2 md:top-1/2 md:z-10 md:-translate-x-1/2 md:-translate-y-1/2',
                   'md:opacity-0 md:group-hover:opacity-100 transition-opacity',
                 )}
                 onClick={() => {

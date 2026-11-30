@@ -156,13 +156,13 @@ const TimeCell = memo<ITimeCellProps>(
           <Skeleton className="h-8 w-full rounded-md" />
         ) : (
           <>
-            {/* 添加按钮 - 右上角，悬停显示 */}
+            {/* 添加按钮 - 格子居中，悬停显示 */}
             {!isPast && (
               <Button
                 variant="ghost"
                 size="icon"
                 className={cn(
-                  'absolute top-1 right-1',
+                  'absolute top-1/2 left-1/2 z-10 -translate-x-1/2 -translate-y-1/2',
                   'h-6 w-6',
                   'opacity-0 group-hover:opacity-100',
                   'cursor-pointer transition-opacity',
