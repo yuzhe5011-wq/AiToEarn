@@ -108,6 +108,13 @@ function normalizePlatformOptions(accountType: SocialAccount['type'], params: IP
   if (!isPublishTitleSupported(accountType))
     delete nextParams.title
 
+  if (accountType === PlatType.WxSph) {
+    option.wxSph = {
+      ...option.wxSph,
+      isOriginal: option.wxSph?.isOriginal ?? true,
+    }
+  }
+
   if (accountType === PlatType.Instagram) {
     option.instagram = {
       ...option.instagram,
